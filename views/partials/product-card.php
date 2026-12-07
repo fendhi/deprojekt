@@ -1,0 +1,7 @@
+<article class="product-card">
+    <a class="product-photo" href="<?= e(url('product/' . $product['slug'])) ?>" style="background-image:url('<?= e($product['image_url'] ?: 'https://images.unsplash.com/photo-1564982752979-3f7bc974d29a?auto=format&fit=crop&w=900&q=85') ?>')">
+        <?php if ($product['is_featured']): ?><span class="product-badge">Pilihan</span><?php endif; ?>
+    </a>
+    <div class="product-info"><span class="product-category"><?= e($product['category_name'] ?? 'Deprojekt') ?></span><a href="<?= e(url('product/' . $product['slug'])) ?>"><h3><?= e($product['name']) ?></h3></a><div class="price-row"><?php if (has_member_access()): ?><strong><?= money($product['sale_price'] ?: $product['price']) ?></strong><?php if ($product['sale_price']): ?><del><?= money($product['price']) ?></del><?php endif; ?><?php else: ?><span class="member-price-prompt">Harga khusus member</span><?php endif; ?></div>
+    <?php if (has_member_access()): ?><form method="post" action="<?= e(url('cart')) ?>"><input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>"><input type="hidden" name="product_id" value="<?= (int) $product['id'] ?>"><button class="add-button" type="submit" <?= (int) $product['stock'] < 1 ? 'disabled' : '' ?>><?= (int) $product['stock'] > 0 ? 'Tambah ke tas +' : 'Stok habis' ?></button></form><?php else: ?><a class="add-button member-gate-link" href="<?= e(url(current_user() ? 'membership' : 'register')) ?>"><?= current_user() ? 'Lihat membership →' : 'Daftar member →' ?></a><?php endif; ?></div>
+</article>

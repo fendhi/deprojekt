@@ -1,0 +1,2 @@
+ALTER TABLE blog_comments
+    ADD COLUMN deleted_at TIMESTAMP NULL DEFAULT NULL AFTER status;

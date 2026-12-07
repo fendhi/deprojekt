@@ -1,0 +1,13 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(config|includes|views|database)/ - [F,L]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^membership/?$ index.php?path=membership [QSA,L]
+RewriteRule ^(database\.sql|README\.md)$ - [F,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?path=$1 [QSA,L]
+
+<FilesMatch "^(config\.php|database\.php)$">
+    Require all denied
+</FilesMatch>

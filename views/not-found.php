@@ -1,0 +1,1 @@
+<section class="page-intro not-found"><span class="eyebrow">404</span><h1>Halaman tidak<br><em>ditemukan.</em></h1><p>Sepertinya kita mengambil jalur yang berbeda.</p><a class="button button-dark" href="<?= e(url()) ?>">Kembali ke beranda <span>→</span></a></section>
